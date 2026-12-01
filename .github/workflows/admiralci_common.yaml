@@ -66,6 +66,7 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
   fork_website_notice:
     name: Skip create website for fork
+    uses: pharmaverse/admiralci/.github/workflows/fork-pkgdown-notice.yml@main
     runs-on: ubuntu-latest
     if: >
       github.event_name == 'pull_request' &&
