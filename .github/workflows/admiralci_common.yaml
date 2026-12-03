@@ -67,6 +67,7 @@ jobs:
 fork_website_notice:
   name: Skip create website for fork
   uses: pharmaverse/admiralci/.github/workflows/fork-pkgdown-notice.yml@240_pkgdown_check_if_running_on_a_fork
+  runs-on: ubuntu-latest
   if: >
     github.event_name == 'pull_request' &&
     contains(github.event.pull_request.title, '[create website]') &&
