@@ -72,8 +72,9 @@ fork_website_notice:
     contains(github.event.pull_request.title, '[create website]') &&
     github.event.pull_request.head.repo.fork &&
     github.event.action != 'closed'
-  permissions:
-    pull-requests: write
+  steps:
+    - name: Explain why create website was skipped
+      run: echo "::notice::The website using [create website] won't be created because this pull request is from a fork, not a branch in this repository."
   remove_docs:
     name: Remove PR Website
     uses: pharmaverse/admiralci/.github/workflows/remove_pr_website.yml@main
