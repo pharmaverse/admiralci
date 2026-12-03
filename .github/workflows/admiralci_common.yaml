@@ -79,9 +79,6 @@ jobs:
   remove_docs:
     name: Remove PR Website
     uses: pharmaverse/admiralci/.github/workflows/remove_pr_website.yml@main
-  remove_docs:
-    name: Remove PR Website
-    uses: pharmaverse/admiralci/.github/workflows/remove_pr_website.yml@main
     if: >-
       github.event_name == 'pull_request' &&
       contains(github.event.pull_request.title, '[create website]') &&
