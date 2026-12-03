@@ -1,9 +1,11 @@
 name: Fork PR website notice
 
 on:
-  pull_request_target:
-  types: [opened, reopened, synchronize]
-branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - main
+      - 3140_update_create_website_workflow_for_forks
 
 permissions:
   issues: write
