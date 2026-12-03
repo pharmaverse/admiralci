@@ -41,13 +41,15 @@ jobs:
         id: get_r_version
         run: echo "R_VERSION=$R_VERSION" >> $GITHUB_OUTPUT
         shell: bash
+
   docs:
     name: Documentation
     uses: pharmaverse/admiralci/.github/workflows/pkgdown.yml@main
     if: >
       github.event_name == 'push' ||
       startsWith(github.ref, 'refs/tags/v') ||
-      (github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[create website]') &&
+      (github.event_name == 'pull_request' &&
+      contains(github.event.pull_request.title, '[create website]') &&
       !github.event.pull_request.head.repo.fork &&
       github.event.action != 'closed')
     needs: get_r_version
@@ -64,18 +66,19 @@ jobs:
       no-dev-website: true
     secrets:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-fork_website_notice:
-  name: Skip create website for fork
-  uses: pharmaverse/admiralci/.github/workflows/fork-pkgdown-notice.yml@240_pkgdown_check_if_running_on_a_fork
-  runs-on: ubuntu-latest
-  if: >
-    github.event_name == 'pull_request' &&
-    contains(github.event.pull_request.title, '[create website]') &&
-    github.event.pull_request.head.repo.fork &&
-    github.event.action != 'closed'
-  steps:
-    - name: Explain why create website was skipped
-      run: echo "::notice::The website using [create website] won't be created because this pull request is from a fork, not a branch in this repository."
+
+  fork_website_notice:
+    name: Skip create website for fork
+    runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'pull_request' &&
+      contains(github.event.pull_request.title, '[create website]') &&
+      github.event.pull_request.head.repo.fork &&
+      github.event.action != 'closed'
+    steps:
+      - name: Explain why create website was skipped
+        run: echo "::notice::The website using [create website] won't be created because this pull request is from a fork, not a branch in this repository."
+
   remove_docs:
     name: Remove PR Website
     uses: pharmaverse/admiralci/.github/workflows/remove_pr_website.yml@main
